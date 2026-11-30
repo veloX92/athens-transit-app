@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../background/widget.dart' show clearHomeWidget, pushHomeWidget;
 import '../core/athens_time.dart';
+import '../core/city.dart';
 import '../core/eta.dart';
 import '../core/geo.dart';
 import '../core/go_home.dart';
@@ -187,6 +188,8 @@ class _TripCardState extends State<TripCard> {
     super.dispose();
   }
 
+  bool get _athens => Deps.of(context).store.city == City.athens;
+
   void _refresh(Pt home) {
     final ix = widget.ix;
     if (ix == null) return;
@@ -198,7 +201,8 @@ class _TripCardState extends State<TripCard> {
     _boards = homeBoards(ix, widget.me, home);
     _last = [];
     _next = null;
-    if (_boards.isEmpty && widget.home) clearHomeWidget();
+    // The home widget shows Athens (background/widget.dart): a card in another city leaves it alone.
+    if (_boards.isEmpty && widget.home && _athens) clearHomeWidget();
     _loadLast();
     _loadNext();
   }
@@ -216,7 +220,7 @@ class _TripCardState extends State<TripCard> {
       };
       if (!mounted || !identical(boards, _boards)) return;
       setState(() => _last = lastHome(boards, sched, d.live.statics, now: DateTime.now().toUtc()));
-      if (_last.isNotEmpty) pushHomeWidget(d.store, _last, from: boards.first.stop);
+      if (_last.isNotEmpty && _athens) pushHomeWidget(d.store, _last, from: boards.first.stop);
     } catch (_) {/* offline: the card shows the next bus only */}
   }
 
