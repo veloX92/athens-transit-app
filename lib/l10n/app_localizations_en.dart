@@ -2795,7 +2795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String qualityKeyLate(String n) {
-    return 'later $n';
+    return 'late $n';
   }
 
   @override

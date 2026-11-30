@@ -2751,7 +2751,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get qualityWaitNote =>
-      'Διακεκομμένη: η αναμονή αν τα λεωφορεία έρχονταν ομοιόμορφα (μισό headway).';
+      'Διακεκομμένη: η αναμονή αν τα λεωφορεία έρχονταν ομοιόμορφα (το μισό του μεσοδιαστήματος).';
 
   @override
   String qualityWaitPasses(
